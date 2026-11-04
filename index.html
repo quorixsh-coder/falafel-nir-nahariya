@@ -3,6 +3,7 @@
 <head>
 <title>פלאפל ניר · פלאפל בהיר בנהריה</title>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com mailto: tel:; upgrade-insecure-requests">
 <script>document.documentElement.lang="he";document.documentElement.dir="rtl";</script>
 <meta name="description" content="פלאפל ניר, הגלעד 17 נהריה. דוכן שכונתי: פלאפל בהיר וקליל, פיתה גדולה, שניצל חזה עוף וסלט טרי. ביום חמישי פותחים כבר ב-06:00. כשר, רבנות מקומית.">
 <meta name="theme-color" content="#ffe2cc">
@@ -24,7 +25,6 @@
 <meta name="twitter:image:alt" content="דוכן הפלאפל של ניר בנהריה באור הזריחה">
 <!-- בעת העלאה לדומיין: להחליף og:image ו-canonical לכתובות מלאות (https://domain/...) — וואטסאפ לא מציג תמונה בנתיב יחסי -->
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"פלאפל ניר","image":"https://quorixsh-coder.github.io/falafel-nir-nahariya/hero-stand.webp","address":{"@type":"PostalAddress","streetAddress":"הגלעד 17","addressLocality":"נהריה","addressCountry":"IL"},"telephone":"+972-54-620-6559","servesCuisine":["פלאפל","שניצל","אוכל רחוב ישראלי"],"hasMap":"https://www.google.com/maps/place/?q=place_id:ChIJPZ5czF3OHRURb3d4FHEoGpQ","acceptsReservations":false,"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday"],"opens":"10:30","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"06:00","closes":"16:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"211","bestRating":"5"}}
@@ -453,10 +453,24 @@ html.a11y-big .two{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.draw path{stroke-dashoffset:0}}
 html.a11y-still .draw path{stroke-dashoffset:0}
+/* v6-fix1 a11y-corner */
+.a11y-btn{width:40px;height:40px;opacity:.9;box-shadow:0 4px 10px -6px rgba(20,40,80,.7);position:relative}
+.a11y-btn::before{content:"";position:absolute;inset:-7px;border-radius:50%}
+.a11y-btn:hover,.a11y-btn:focus-visible,.a11y-btn[aria-expanded="true"],html.a11y-contrast .a11y-btn{opacity:1}
+.a11y-btn:focus-visible{outline:3px solid var(--pen);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.a11y-btn svg{width:20px;height:20px}
+@media (min-width:900px){.a11y-btn{width:44px;height:44px}.a11y-btn svg{width:22px;height:22px}}
+
+.a11y{inset-inline-start:max(10px,env(safe-area-inset-right,0px));bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+.a11y-panel{bottom:50px}
+@media (min-width:900px){.a11y-panel{bottom:54px}}
+footer{padding-bottom:48px}
+@media (min-width:1080px){.a11y{bottom:max(10px,env(safe-area-inset-bottom,0px))}footer{padding-bottom:64px}}
+/* /v6-fix1 */
 </style>
 
 <a class="skip" href="#menu">דלג לתפריט ולהזמנה</a>
-<div class="demo-bar">הצעת עיצוב לאתר של פלאפל ניר · גרסת הדגמה, הזמנות לא נשלחות</div>
+<div class="demo-bar">אתר לדוגמה שהוכן עבור פלאפל ניר. אינו האתר הרשמי של העסק עד לאישורו.</div>
 <header class="hdr" id="hdr">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="פלאפל ניר, לראש העמוד"><span class="sunmark" aria-hidden="true"><i></i><svg viewBox="0 0 36 36"><path d="M18 3c9 0 15 6 15 14.5S27 33 18 33 3 27 3 18.5 9 4 19 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><b>פלאפל ניר</b></a>
@@ -611,9 +625,9 @@ html.a11y-still .draw path{stroke-dashoffset:0}
         <button class="btn btn-line" type="button" id="cadd">+ הוספה לרשימה</button>
         <ul class="clist" id="clist" aria-label="הרשימה"></ul>
         <p class="csum" id="csum" aria-live="polite">הרשימה ריקה. מוסיפים שם ובחירה, אחד אחד.</p>
-        <div class="two"><div><label for="cphone">טלפון לחזרה</label><input id="cphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" maxlength="13"></div><div><label for="ctime">שעת איסוף</label><select id="ctime"><option value="ASAP">כמה שיותר מהר</option></select></div></div>
+        <div class="two"><div><label for="cphone">טלפון לחזרה</label><input id="cphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" maxlength="13" pattern="0[0-9 \-]{8,11}" dir="ltr"></div><div><label for="ctime">שעת איסוף</label><select id="ctime"><option value="ASAP">כמה שיותר מהר</option></select></div></div>
         <div class="hp" aria-hidden="true"><label for="ccompany">חברה</label><input type="text" id="ccompany" name="company" tabindex="-1" autocomplete="off"></div>
-        <label class="consent"><input type="checkbox" id="cconsent" required> <span>אני מאשר/ת שהפרטים ישמשו רק לטיפול בהזמנה. <button type="button" class="linkish" data-legal="privacy" style="text-decoration:underline;color:var(--pen);font-weight:700">מדיניות פרטיות</button></span></label>
+        <label class="consent"><input type="checkbox" id="cconsent" required> <span>אני מאשר/ת שהפרטים ישמשו לטיפול בהזמנה בלבד. <button type="button" class="linkish" data-legal="privacy" style="text-decoration:underline;color:var(--pen);font-weight:700">מדיניות פרטיות</button></span></label>
         <button class="btn btn-ink" type="submit" id="csend">העתקת הרשימה</button>
         <p class="msg" id="cmsg" aria-live="polite"></p>
       </form>
@@ -689,11 +703,11 @@ html.a11y-still .draw path{stroke-dashoffset:0}
   <div class="wrap">
     <div>
       <h2>פרטי העסק</h2>
-      <p><b>פלאפל ניר</b> · הגלעד 17, נהריה<br>טלפון: <span class="num">054-620-6559</span><br>כשרות: רבנות מקומית<br>ח.פ./ע.מ.: <span class="ph">יעודכן</span></p>
+      <p><b>פלאפל ניר</b> · הגלעד 17, נהריה<br>טלפון: <span class="num">054-620-6559</span><br>כשרות: רבנות מקומית <span class="ph">[לאימות]</span><br>ח.פ./ע.מ.: <span class="ph">[לעדכון ע״י בעל העסק]</span></p>
     </div>
     <div>
       <h2>על האתר</h2>
-      <p>אתר הדגמה שעוצב כהצעה לעסק. אינו האתר הרשמי של פלאפל ניר, והזמנות לא נשלחות.<br>כל התמונות באתר הן תמונות להמחשה, ואינן צילומים של הדוכן או של המנות. המחירים להמחשה.</p>
+      <p>אתר לדוגמה שהוכן עבור פלאפל ניר. אינו האתר הרשמי של העסק עד לאישורו. הזמנות דרכו לא נשלחות.<br>כל התמונות באתר הן תמונות להמחשה, ואינן צילומים של הדוכן או של המנות. המחירים להמחשה.</p>
     </div>
     <div>
       <h2>מידע משפטי ונגישות</h2>
@@ -701,7 +715,7 @@ html.a11y-still .draw path{stroke-dashoffset:0}
         <li><button type="button" data-legal="privacy">מדיניות פרטיות</button></li>
         <li><button type="button" data-legal="terms">תנאי שימוש וביטולים</button></li>
         <li><button type="button" data-legal="a11y">הצהרת נגישות</button></li>
-        <li><button type="button" data-legal="biz">פרטי העסק</button></li>
+        <li><button type="button" data-legal="biz">פרטי העסק, תמונות וזכויות</button></li>
       </ul>
       <p style="margin-top:8px">© <span id="yr">2026</span> פלאפל ניר</p>
     </div>
@@ -729,55 +743,62 @@ html.a11y-still .draw path{stroke-dashoffset:0}
       <button type="button" role="tab" id="t-privacy" aria-controls="p-privacy" data-tab="privacy">פרטיות</button>
       <button type="button" role="tab" id="t-terms" aria-controls="p-terms" data-tab="terms">תנאי שימוש</button>
       <button type="button" role="tab" id="t-a11y" aria-controls="p-a11y" data-tab="a11y">הצהרת נגישות</button>
-      <button type="button" role="tab" id="t-biz" aria-controls="p-biz" data-tab="biz">פרטי העסק</button>
+      <button type="button" role="tab" id="t-biz" aria-controls="p-biz" data-tab="biz">העסק וזכויות</button>
     </div>
     <div class="lpanel" role="tabpanel" id="p-privacy" aria-labelledby="t-privacy" tabindex="0">
       <p class="lnote">טיוטה בשפה פשוטה. לבדיקת עורך דין לפני עלייה לאוויר.</p>
-      <h3>באתר ההדגמה</h3>
-      <p>האתר הזה לא אוסף ולא שולח שום מידע. אין שרת שמקבל טפסים. מה שאתם כותבים נשאר אצלכם.</p>
-      <h3>מה נשמר בדפדפן שלכם</h3>
-      <p>תוכן פתק ההזמנה והגדרות הנגישות נשמרים רק בדפדפן שלכם (localStorage), כדי שלא ייעלמו ברענון. אנחנו לא רואים אותם.</p>
+      <h3>מדיניות פרטיות</h3>
+      <p><b>באתר ההדגמה הזה לא נאסף ולא נשלח שום מידע. אין שרת שמקבל טפסים, ומה שאתם כותבים נשאר אצלכם.</b></p><p><b>מי אחראי על המידע:</b> פלאפל ניר, ח.פ./ע.מ. <span class="ph">[לעדכון ע״י בעל העסק]</span>, הגלעד 17, נהריה. טלפון <span dir="ltr">054-620-6559</span>.</p>
+      <p><b>מה נאסף:</b> רק מה שממלאים בטופס פתק ההזמנה או ההזמנה הקבוצתית: שם לאיסוף, שעת איסוף ותוכן ההזמנה (כולל הערות שכתבתם). בהזמנה קבוצתית גם שמות או כינויים של המשתתפים וטלפון לחזרה. לא נאסף שום מידע נוסף, ואין צורך בהרשמה.</p>
+      <p><b>למה ועל איזה בסיס:</b> רק כדי לטפל בהזמנה שביקשתם: לאשר, להכין ולחזור אליכם. הבסיס לשימוש הוא הבקשה שלכם. אין חובה חוקית למסור את הפרטים, אבל בלעדיהם לא נוכל לטפל בהזמנה.</p>
+      <p><b>מי מקבל את המידע:</b> רק ניר, דרך טלפון או וואטסאפ. הודעת וואטסאפ עוברת דרך שירות WhatsApp, לפי התנאים שלו. המידע לא נמכר, לא מועבר לאחרים ולא משמש לשיווק או לפרסום.</p>
+      <p><b>כמה זמן נשמר:</b> עד סיום הטיפול בהזמנה, ולכל היותר 90 יום <span class="ph">[לעדכון ע״י בעל העסק]</span>, ואז נמחק.</p>
+      <p><b>הזכויות שלכם:</b> לעיין במידע שנשמר עליכם, לבקש לתקן אותו או למחוק אותו. פונים בטלפון <span dir="ltr">054-620-6559</span>, ונטפל בבקשה בהקדם.</p>
+      <p><b>עוגיות ומעקב:</b> אין באתר עוגיות מעקב, אין כלי אנליטיקה ואין פיקסלים של פרסום, ולכן אין באנר עוגיות. הבקשה החיצונית היחידה היא לגופנים מ־Google Fonts (Assistant, Playpen Sans Hebrew ו־Suez One), ולכן Google מקבלת את כתובת ה־IP של הדפדפן. הדפדפן שלכם שומר אצלו בלבד (localStorage) רק את תוכן פתק ההזמנה (המנות, בלי שם וטלפון) ואת הגדרות הנגישות, כדי שלא ייעלמו ברענון לנוחות. אפשר למחוק זאת בניקוי נתוני האתר בדפדפן.</p>
       <p style="margin-top:8px"><button type="button" class="btn btn-line" id="wipe" style="min-height:42px;padding:6px 16px;font-size:.92rem">מחיקת המידע השמור בדפדפן</button> <span class="msg" id="wipeMsg" aria-live="polite"></span></p>
-      <h3>עוגיות</h3>
-      <p>אין באתר עוגיות מעקב, אנליטיקס או פרסום, ולכן אין באנר עוגיות.</p>
-      <h3>באתר החי</h3>
-      <ul><li>שם, טלפון ותוכן ההזמנה ישמשו רק לטיפול בהזמנה ולחזרה אליכם.</li><li>המידע לא יימכר ולא יועבר לאחרים, ויישמר רק כל עוד הוא נדרש לטיפול בהזמנה.</li><li>לעיון במידע או למחיקתו: פונים לניר בטלפון <span class="num">054-620-6559</span>.</li></ul>
-      <h3>צדדים שלישיים</h3>
-      <ul><li>Google Fonts: הגופנים נטענים משרתי גוגל, שרואים את כתובת ה-IP של הדפדפן.</li><li>גוגל מפות ו-Waze: נפתחים רק כשלוחצים על הקישור, ואז חלה עליהם מדיניות הפרטיות שלהם.</li><li>אין באתר ספריות אנימציה, מעקב או פרסום חיצוניות.</li></ul>
     </div>
     <div class="lpanel" role="tabpanel" id="p-terms" aria-labelledby="t-terms" tabindex="0" hidden>
       <p class="lnote">טיוטה. הסעיפים המסומנים ממתינים לאישור בעל העסק.</p>
-      <h3>מחירים וזמינות</h3>
-      <p>כל המחירים באתר מסומנים "להמחשה". המחיר והזמינות בפועל הם לפי העסק ביום ההזמנה.</p>
-      <h3>הזמנות</h3>
-      <p>פתק ההזמנה הוא כלי עזר. הזמנה מאושרת רק בשיחת טלפון עם ניר. איסוף עצמי מהדוכן ותשלום בדוכן. אין משלוחים, אין דמי שירות ואין מינימום הזמנה.</p>
+      <h3>תנאי שימוש</h3>
+      <ul>
+      <li>המידע באתר כללי ועשוי להשתנות.</li>
+      <li>המחירים, התפריט, שעות הפתיחה והזמינות נקבעים על ידי ניר ויכולים להשתנות ללא הודעה מוקדמת. כל המחירים באתר מסומנים ״להמחשה״ ואינם הצעה מחייבת. הקובע הוא מה שנמסר לכם באישור.</li>
+      <li>תמונות שמסומנות ״להמחשה״ נועדו להמחשה בלבד, והמוצר בפועל עשוי להיראות אחרת.</li>
+      <li>הזמנה מחייבת רק אחרי שניר אישר אותה בטלפון או בוואטסאפ. הזמינות אינה מובטחת.</li>
+      <li>פתק ההזמנה הוא כלי עזר. איסוף עצמי מהדוכן ותשלום בדוכן. אין משלוחים, אין דמי שירות ואין מינימום הזמנה.</li><li>באתר לא נאספים פרטי כרטיס אשראי.</li><li>כשרות: לפי הצהרת העסק, רבנות מקומית <span class="ph">[לאימות]</span>.</li><li>ככל שהחוק מתיר, העסק אינו אחראי לנזק שנגרם מתקלה או מהשבתה של האתר, או מטעות הקלדה במחיר או בפרט אחר. טעות ברורה אינה מחייבת.</li>
+      <li>הדין החל הוא דין מדינת ישראל. סמכות השיפוט לבתי המשפט במחוז <span class="ph">[לעדכון ע״י בעל העסק] (למשל: מחוז חיפה)</span>.</li>
+      </ul>
       <h3>ביטול הזמנה</h3>
-      <p>ביטול הזמנה: בטלפון, עד <span class="ph">[X דקות]</span> לפני שעת האיסוף. <span class="ph">[לאישור בעל העסק]</span></p>
-      <h3>תמונות וביקורות</h3>
-      <p>התמונות להמחשה. הציטוטים לקוחים מביקורות גוגל בתרגום חופשי. הדירוג 4.7 מתוך 211 ביקורות נכון למועד הכנת ההדגמה.</p>
-      <h3>תשלום</h3>
-      <p>באתר לא נאספים פרטי כרטיס אשראי. התשלום רק בדוכן, או בעתיד דרך ספק סליקה חיצוני מורשה.</p>
+      <p>הזמנה נחשבת סופית רק אחרי אישור בטלפון או בוואטסאפ.</p>
+      <p><b>איך מבטלים:</b> בטלפון <span dir="ltr">054-620-6559</span>. עד כמה זמן לפני שעת האיסוף אפשר לבטל: <span class="ph">[לעדכון ע״י בעל העסק]</span>.</p>
+      <p>ביטול עסקה ייעשה בכפוף לחוק הגנת הצרכן. ייתכן שמזון שהוכן במיוחד לפי הזמנה אינו כלול בזכות הביטול לפי החוק.</p>
       <h3>קישורי שותפים ופרסום</h3>
       <p>אין באתר קישורי שותפים (affiliate) ואין פרסום ממומן.</p>
-      <h3>רישיונות</h3>
-      <ul><li>גופנים: Assistant, Playpen Sans Hebrew ו-Suez One מ-Google Fonts, ברישיון SIL Open Font License 1.1.</li><li>אייקונים: ציורי SVG מקוריים שנכתבו לאתר הזה (inline), ללא ספריית אייקונים.</li><li>קוד: אין ספריות צד שלישי. האנימציות (Web Animations API) כתובות בקוד האתר עצמו.</li></ul>
-      <h3>אתר הדגמה</h3>
-      <p>זו הצעת עיצוב, ואינה האתר הרשמי של פלאפל ניר.</p>
     </div>
     <div class="lpanel" role="tabpanel" id="p-a11y" aria-labelledby="t-a11y" tabindex="0" hidden>
-      <p class="lnote">עודכן: 2 בנובמבר 2026 · טיוטה. לפני פרסום מומלץ בדיקה של מורשה נגישות.</p>
-      <h3>המטרה</h3>
-      <p>האתר נבנה מתוך כוונה לעמוד בתקן הישראלי ת״י 5568, ברמה AA של הנחיות WCAG 2.1.</p>
-      <h3>מה נעשה</h3>
-      <ul><li>ניווט מלא במקלדת, קישור "דלג לתפריט" ומיקוד גלוי.</li><li>מבנה כותרות לוגי וסימון אזורים (כותרת, ניווט, תוכן, כותרת תחתונה).</li><li>טקסט חלופי לכל תמונה ותוויות לכל שדה וכפתור.</li><li>ניגודיות צבעים לטקסט רגיל של 4.5:1 לפחות.</li><li>תפריט נגישות: הגדלת טקסט, ניגודיות גבוהה, עצירת אנימציות, הדגשת קישורים וגופן קריא.</li><li>כיבוד הגדרת "הפחתת תנועה" של המכשיר.</li><li>חלונות קופצים שאפשר לסגור במקש Esc.</li></ul>
-      <h3>נגישות הדוכן</h3>
-      <p><span class="ph">[יעודכן על ידי בעל העסק: גישה לדלפק, מדרכה, חניה]</span></p>
-      <h3>נתקלתם בבעיה?</h3>
-      <p>נשמח לעזור ולתקן. פונים לניר בטלפון <span class="num">054-620-6559</span>. רכז/ת נגישות: <span class="ph">[יעודכן]</span>.</p>
+      <p class="lnote">טיוטה. לפני פרסום מומלץ בדיקה של מורשה נגישות.</p>
+      <h3>הצהרת נגישות</h3>
+      <p>אנחנו פועלים להנגשת האתר של פלאפל ניר לפי תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג-2013, ולפי התקן הישראלי ת״י 5568 ברמה AA.</p>
+      <p><b>מה נעשה באתר:</b></p>
+      <ul><li>ניווט מלא במקלדת, קישור ״דלג לתפריט״ ומיקוד גלוי.</li><li>מבנה כותרות לוגי וסימון אזורים (כותרת, ניווט, תוכן, כותרת תחתונה).</li><li>טקסט חלופי לתמונות ותוויות לכל שדה וכפתור.</li><li>ניגודיות צבעים לטקסט רגיל של 4.5:1 לפחות.</li><li>תפריט נגישות: הגדלת טקסט, ניגודיות גבוהה, עצירת אנימציות, הדגשת קישורים וגופן קריא.</li><li>כיבוד הגדרת ״הפחתת תנועה״ של המכשיר, וחלונות קופצים שנסגרים במקש Esc.</li></ul>
+      <p><b>מגבלות ידועות:</b></p>
+      <ul><li>השעון של יום חמישי מתעדכן לפי הגלילה; זה קישוט בלבד, והשעות המלאות מופיעות בטבלה.</li><li>קישורים חיצוניים (Google Maps, Waze) מובילים לאתרים שאינם בשליטתנו.</li><li>האתר טרם נבדק על ידי מורשה נגישות. אם משהו לא עובד לכם, נשמח לשמוע.</li></ul>
+      <p><b>רכז/ת נגישות:</b> שם <span class="ph">[לעדכון ע״י בעל העסק]</span>, טלפון <span class="ph">[לעדכון ע״י בעל העסק]</span>. אפשר לפנות גם לטלפון העסק <span dir="ltr">054-620-6559</span>. נתקלתם בבעיה? ספרו לנו ונתקן.</p>
+      <p><b>נגישות המקום:</b> <span class="ph">[לעדכון ע״י בעל העסק] (כניסה, חניית נכים, שירותים נגישים)</span></p>
+      <p>ההצהרה עודכנה: נובמבר 2026.</p>
     </div>
     <div class="lpanel" role="tabpanel" id="p-biz" aria-labelledby="t-biz" tabindex="0" hidden>
       <h3>פרטי העסק</h3>
-      <ul><li>שם: פלאפל ניר</li><li>כתובת: הגלעד 17, נהריה</li><li>טלפון: <span class="num">054-620-6559</span></li><li>כשרות: רבנות מקומית</li><li>ח.פ./ע.מ.: <span class="ph">יעודכן</span></li></ul>
+      <ul><li>שם: פלאפל ניר</li><li>כתובת: הגלעד 17, נהריה</li><li>טלפון: <span class="num">054-620-6559</span></li><li>כשרות: רבנות מקומית <span class="ph">[לאימות]</span></li><li>ח.פ./ע.מ.: <span class="ph">[לעדכון ע״י בעל העסק]</span></li></ul>
+      <h3>קניין רוחני ותמונות</h3>
+      <ul>
+      <li>כל התמונות באתר הן תמונות להמחשה, ואינן צילומים של הדוכן או של המנות. תמונות של העסק עצמו: אין עדיין. השימוש בהן באישור בעל העסק <span class="ph">[לעדכון ע״י בעל העסק] (אישור בעל העסק)</span>.</li>
+      <li>תמונות שמסומנות ״להמחשה״ אינן מתעדות מוצר מסוים של העסק.</li>
+      <li>הציטוטים מתוך ביקורות גוגל, בתרגום חופשי. הדירוג 4.7 מתוך 211 ביקורות נכון למועד הכנת ההדגמה.</li><li>גופנים: Assistant, Playpen Sans Hebrew ו־Suez One (Google Fonts), ברישיון SIL Open Font License.</li>
+      <li>השם, הלוגו והסימנים המסחריים של ניר שייכים לעסק. אין להעתיק תמונות או תכנים מהאתר בלי אישור.</li>
+      </ul>
+      <h3>קוד ואייקונים</h3>
+      <ul><li>אייקונים: ציורי SVG מקוריים שנכתבו לאתר הזה (inline), ללא ספריית אייקונים.</li><li>קוד: אין ספריות צד שלישי. האנימציות (Web Animations API) כתובות בקוד האתר עצמו.</li></ul>
     </div>
   </div>
 </dialog>
@@ -987,7 +1008,7 @@ $("#addBtn").addEventListener("click",()=>{
 
 /* ===== Order note pad ===== */
 let cart=[];
-try{const raw=store.get("nir_cart",[]); cart=Array.isArray(raw)?raw.filter(l=>l&&byId(l.id)&&Number.isFinite(l.unit)&&Number.isInteger(l.qty)&&l.qty>0&&l.qty<100&&Array.isArray(l.mods)&&typeof l.name==="string"):[];}catch(e){cart=[];}
+try{const raw=store.get("nir_cart",[]); cart=Array.isArray(raw)?raw.filter(l=>l&&byId(l.id)&&Number.isFinite(l.unit)&&l.unit>0&&l.unit<500&&Number.isInteger(l.qty)&&l.qty>0&&l.qty<100&&Array.isArray(l.mods)&&typeof l.name==="string").slice(0,50).map(l=>({id:l.id,name:clean(l.name,80),unit:l.unit,qty:l.qty,mods:l.mods.slice(0,12).map(x=>clean(x,140)),bread:l.bread==="laffa"?"laffa":l.bread==="pita"?"pita":null})):[];}catch(e){cart=[];}
 const save=()=>store.set("nir_cart",cart);
 const subtotal=()=>cart.reduce((s,l)=>s+l.unit*l.qty,0), count=()=>cart.reduce((s,l)=>s+l.qty,0);
 let order={name:"",time:"ASAP"};
@@ -1019,7 +1040,10 @@ function renderNote(fresh){
     $("#nform").innerHTML=`<p class="nempty">הפתק עוד ריק.<br>בוחרים מנה מהתפריט ולוחצים "+ לפתק".<br><a href="#menu">לתפריט</a></p>`;
     return;
   }
-  $("#nlist").innerHTML=cart.map((l,i)=>`<li class="nline"><span class="nm">${l.qty}× ${esc(l.name)}</span><span class="pr">${ils(l.unit*l.qty)}</span><span class="md">${esc(l.mods.join(" · "))}</span><span class="q"><button type="button" data-dec="${i}" aria-label="הפחתת ${esc(l.name)}">−</button><span>${l.qty}</span><button type="button" data-inc="${i}" aria-label="הוספת ${esc(l.name)}">+</button></span></li>`).join("");
+  const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+  $("#nlist").replaceChildren(...cart.map((l,i)=>{const li=mk("li","nline"),q=mk("span","q"),dn=mk("button",null,"−"),up=mk("button",null,"+");
+    dn.type=up.type="button";dn.dataset.dec=i;up.dataset.inc=i;dn.setAttribute("aria-label","הפחתת "+l.name);up.setAttribute("aria-label","הוספת "+l.name);
+    q.append(dn,mk("span",null,String(l.qty)),up);li.append(mk("span","nm",l.qty+"× "+l.name),mk("span","pr",ils(l.unit*l.qty)),mk("span","md",l.mods.join(" · ")),q);return li;}));
   if(!$("#oname")){
     $("#nform").innerHTML=`<div class="nform">
       <div class="ntot"><span>סה״כ משוער</span><span class="hand">${ils(subtotal())}</span></div>
@@ -1027,7 +1051,7 @@ function renderNote(fresh){
       <div><label for="oname">שם לאיסוף</label><input id="oname" maxlength="30" autocomplete="given-name" placeholder="למשל: אורי"></div>
       <div><label for="otime">מתי אוספים?</label><select id="otime"></select></div>
       <div class="hp" aria-hidden="true"><label for="ocompany">חברה</label><input type="text" id="ocompany" name="company" tabindex="-1" autocomplete="off"></div>
-      <label class="consent"><input type="checkbox" id="oconsent" required> <span>אני מאשר/ת שהפרטים ישמשו רק לטיפול בהזמנה</span></label>
+      <label class="consent"><input type="checkbox" id="oconsent" required> <span>אני מאשר/ת שהפרטים ישמשו לטיפול בהזמנה בלבד</span></label>
       <button class="btn btn-ink" type="button" id="copyOrder">העתקת הפתק</button>
       <p class="msg" id="omsg" aria-live="polite"></p>
       <p class="nfees">ומתקשרים לניר: <span class="num" style="font-weight:800;color:var(--ink);user-select:all">${CONFIG.phone}</span></p>
@@ -1067,6 +1091,7 @@ $("#noteBody").addEventListener("click",async e=>{
   m.classList.remove("err"); m.textContent="";
   const txt=orderText(), ok=await copyText(txt);
   if(ok) tickMsg(m,"הפתק הועתק. בגרסת ההדגמה הוא לא נשלח לניר."); else m.textContent="אפשר לסמן ולהעתיק. בגרסת ההדגמה הוא לא נשלח לניר.";
+  store.del("nir_cart"); order.name=""; const on=$("#oname"); if(on) on.value=""; $("#oconsent").checked=false; /* the order left the page: nothing of it stays in browser storage */
   const pre=document.createElement("pre"); pre.className="preview"; pre.textContent=txt;
   $("#oprev").replaceChildren(pre);
   if(!still() && pre.animate) pre.animate([{opacity:0,transform:"translateY(8px) rotate(-1deg)",filter:"blur(2px)"},{opacity:1,transform:"rotate(-1deg)",filter:"blur(0)"}],{duration:400,delay:120,easing:EASE,fill:"backwards"});
@@ -1078,7 +1103,8 @@ $("#noteBody").addEventListener("click",async e=>{
 const crew=[]; const W={f:"פלאפל",s:"שניצל"}, I={p:"פיתה",l:"לאפה"};
 const crewPrice=c=>(c.w==="f"?18:30)+(c.i==="l"?6:0);
 function crender(){
-  $("#clist").innerHTML=crew.map((c,i)=>`<li><span>${esc(c.name)} · ${W[c.w]} ב${I[c.i]}</span><button type="button" data-rm="${i}" aria-label="הסרת ${esc(c.name)} מהרשימה">הסרה</button></li>`).join("");
+  $("#clist").replaceChildren(...crew.map((c,i)=>{const li=document.createElement("li"),sp=document.createElement("span"),b=document.createElement("button");
+    sp.textContent=c.name+" · "+W[c.w]+" ב"+I[c.i];b.type="button";b.dataset.rm=i;b.setAttribute("aria-label","הסרת "+c.name+" מהרשימה");b.textContent="הסרה";li.append(sp,b);return li;}));
   if(!crew.length){$("#csum").textContent="הרשימה ריקה. מוסיפים שם ובחירה, אחד אחד.";return;}
   const g={}; let t=0; crew.forEach(c=>{const k=`${W[c.w]} ב${I[c.i]}`; g[k]=(g[k]||0)+1; t+=crewPrice(c);});
   $("#csum").textContent=`${crew.length} אנשים · `+Object.entries(g).map(([k,v])=>`${v} ${k}`).join(" · ")+` · בערך ${ils(t)} (להמחשה)`;
@@ -1086,7 +1112,7 @@ function crender(){
 guard("crew",()=>{
 $("#cadd").addEventListener("click",()=>{
   if(crew.length>=40) return;
-  crew.push({name:clean($("#cname").value,20)||`חבר ${crew.length+1}`,w:$("#cwhat").value,i:$("#cin").value});
+  crew.push({name:clean($("#cname").value,20)||`חבר ${crew.length+1}`,w:W[$("#cwhat").value]?$("#cwhat").value:"f",i:I[$("#cin").value]?$("#cin").value:"p"});
   $("#cname").value=""; $("#cname").focus(); crender();
   const li=$("#clist").lastElementChild; if(li&&li.animate&&!still()) li.animate([{clipPath:"inset(0 0 0 100%)"},{clipPath:"inset(0 0 0 0)"}],{duration:400,easing:EASE});
 });
@@ -1106,6 +1132,7 @@ $("#cform").addEventListener("submit",async e=>{
   const txt=`הזמנה קבוצתית · ${CONFIG.name}\nאיסוף: ${t}\n`+crew.map(c=>`- ${c.name}: ${W[c.w]} ב${I[c.i]}`).join("\n")+`\n${$("#csum").textContent}\nטלפון לחזרה: ${p}`;
   const ok=await copyText(txt);
   if(ok) tickMsg(m,"הרשימה הועתקה. בגרסת ההדגמה הבקשה לא נשלחת לניר."); else m.textContent="בגרסת ההדגמה הבקשה לא נשלחת לניר. אפשר לסמן ולהעתיק ידנית.";
+  $("#cphone").value=""; $("#cconsent").checked=false;
   sb.textContent=st;
 });
 });
